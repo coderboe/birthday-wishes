@@ -116,46 +116,9 @@ function celebrate() {
 addEventListener('resize', () => { if (frame) resizeCanvas(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearFireworks(); });
 
-function parseBirthday(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const [y,m,d] = value.split('-').map(Number);
-  if (y < 1900 || y > 9999) return null;
-  const result = new Date(y,m-1,d);
-  return result.getFullYear() === y && result.getMonth() === m-1 && result.getDate() === d ? result : null;
-}
-let countdownTimer = null;
-function updateCountdown() {
-  const target = parseBirthday($('birthdayDate').value);
-  const now = new Date();
-  if (!target) {
-    $('countdown').hidden = true;
-    $('countdownHint').textContent = 'Choose a birthday date to start the countdown.';
-    return;
-  }
-  const ms = target.getTime() - now.getTime();
-  $('countdown').hidden = false;
-  const sameDay = target.toDateString() === now.toDateString();
-  $('countdownHint').textContent = sameDay ? 'Happy Birthday! Today is your special day.' : ms < 0 ? 'This birthday has passed. Choose a new date.' : 'Counting down to your special day, in your local time.';
-  let remaining = Math.max(0, Math.floor(ms / 1000));
-  const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
-  ['days','hours','minutes','seconds'].forEach((id,i) => { $(id).textContent = String(values[i]).padStart(2,'0'); });
-}
-function startCountdown() {
-  clearInterval(countdownTimer);
-  updateCountdown();
-  const target = parseBirthday($('birthdayDate').value);
-  if (target && target > new Date()) countdownTimer = setInterval(() => {
-    updateCountdown();
-    if (target <= new Date()) clearInterval(countdownTimer);
-  }, 1000);
-}
-$('birthdayDate').addEventListener('change', startCountdown);
 function applyConfig(config) {
   if (typeof config.recipient === 'string' && config.recipient.trim()) $('recipient').textContent = config.recipient;
   if (typeof config.giftMessage === 'string' && config.giftMessage.trim()) $('giftMessage').textContent = config.giftMessage;
-  if (parseBirthday(config.birthdayDate) && !$('birthdayDate').value) {
-    $('birthdayDate').value = config.birthdayDate; startCountdown();
-  }
   // Only explicit, repository-local images are permitted. No third-party trackers.
   if (config.gallery?.enabled === true && Array.isArray(config.gallery.photos)) {
     for (const photo of config.gallery.photos.slice(0,24)) {

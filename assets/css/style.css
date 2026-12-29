@@ -21,7 +21,7 @@ main{max-width:1180px;margin:auto;padding:0 32px}
 h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
 h1{font-size:clamp(4rem,9vw,8rem);margin:0 0 12px;letter-spacing:-.065em}h1 em{display:block;color:var(--rose);font-weight:400}
 .recipient{font:italic clamp(1.6rem,3vw,2.4rem) var(--serif);color:var(--gold);margin:0 0 18px}
-.intro,.section-heading>p:last-child,.panel>p,.finale>p,.countdown-section p:not(.eyebrow){color:var(--muted)}
+.intro,.section-heading>p:last-child,.panel>p,.finale>p{color:var(--muted)}
 .primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;background:linear-gradient(115deg,#f8d5aa,#e9b2c6);border:0;color:#2a172a;font-weight:700;border-radius:100px;padding:14px 24px;min-height:48px;box-shadow:0 6px 28px #ecb9ab24;transition:transform .2s}
 .primary:hover{transform:translateY(-2px)}
 .song-line{min-height:2em;color:var(--gold);margin:20px 0 0;max-width:38em}
@@ -58,9 +58,6 @@ h3{font-size:1.8rem;margin-bottom:12px}
 .gift-message{color:var(--gold)!important;margin:16px 0 0}
 .letter-section{padding:80px 0}.letter-card{text-align:center;max-width:820px;margin:auto;padding:48px 32px;background:radial-gradient(ellipse at top,#cb8da522,transparent 70%),#ffffff05}
 .letter-icon{font-size:35px;color:var(--gold)}.letter{max-width:580px;margin:28px auto 0;padding:26px 12px 0;border-top:1px solid var(--line);text-align:left;font-family:var(--serif);font-size:1.18rem;line-height:1.75;color:#ffebea;animation:appear .8s ease both}.letter p:last-child{color:var(--gold);margin-bottom:0}
-.countdown-section{max-width:820px;margin:auto;display:grid;gap:16px;text-align:center}.countdown-section h2{font-size:clamp(2rem,4vw,3rem)}.countdown-section p{margin-bottom:0}
-#dateControls{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}input{max-width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);background:#211c34}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.countdown>div{padding:12px 3px;border:1px solid var(--line);border-radius:12px}.countdown strong,.countdown span{display:block}.countdown strong{font:clamp(1.5rem,3.5vw,2.5rem) var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}.countdown span{font-size:.7rem;text-transform:uppercase;color:var(--muted)}
 .gallery-section{padding-top:70px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}.gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.gallery figcaption{padding:10px;text-align:center}
 .finale{text-align:center;padding:100px 0 70px}.finale>span{font-size:48px;color:var(--gold)}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:.85rem}footer span{color:var(--rose)}
 #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}.noscript{text-align:center;padding:1rem}

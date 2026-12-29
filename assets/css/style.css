@@ -67,3 +67,22 @@ h3{font-size:1.8rem;margin-bottom:12px}
 @keyframes float{50%{transform:translateY(-12px) rotate(-6deg)}}@keyframes twinkle{50%{opacity:.4;transform:scale(.8)}}@keyframes flicker{to{transform:translateX(-50%) scale(.8,1.12)}}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.topbar{padding:18px 20px}.brand{font-size:1rem}.music{padding:9px 12px;font-size:.85rem}main{padding:0 20px}.hero{min-height:0;grid-template-columns:1fr;text-align:center;gap:10px;padding:56px 0 64px}.hero-art{max-width:300px;grid-row:1}.hero-copy{grid-row:2}.hero h1{font-size:clamp(3.6rem,16vw,6.5rem)}.moments{grid-template-columns:1fr}.moments .panel{min-height:0}.panel{padding:24px 18px}.letter-section{padding:58px 0}.letter-card{padding:36px 22px}.finale{padding:70px 0 48px}.moon{width:70px}.song-line{margin-left:auto;margin-right:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Portrait photo album and accessible full-image viewer */
+.gallery{max-width:760px;margin:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gallery figure{padding:10px;background:#f6e7df;border:1px solid #f7cda9;border-radius:12px;box-shadow:0 14px 38px #0004;transition:transform .2s}
+.gallery figure:hover{transform:translateY(-4px)}
+.gallery button{border:0;background:#e4d0cc;width:100%;padding:0;display:block;border-radius:7px;overflow:hidden}
+.gallery img{aspect-ratio:3/4;object-fit:contain;background:#e7d5cf}
+.gallery figcaption{color:#5a3447;font:italic 1.05rem var(--serif);padding:14px 5px 8px}
+.album-viewer{width:min(92vw,700px);max-height:92dvh;overflow:auto;border:1px solid #f7d3a077;border-radius:20px;background:#18142a;color:var(--ink);padding:16px;text-align:center}
+.album-viewer::backdrop{background:#090817e8}
+.album-toolbar,.album-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.album-toolbar h2{font-size:1.3rem;margin:0;text-align:left}
+.album-figure{margin:14px 0}
+.album-figure img{width:100%;height:min(58dvh,540px);object-fit:contain;background:#100e24;border-radius:10px}
+.album-figure figcaption{color:var(--gold);padding:7px}
+.album-position{font-variant-numeric:tabular-nums}
+.album-controls .secondary{padding:8px 12px}
+.album-play{margin-top:10px}
+@media(max-width:480px){.gallery{gap:10px}.gallery figure{padding:6px}.gallery figcaption{font-size:.9rem}.album-controls .secondary{font-size:.8rem}}

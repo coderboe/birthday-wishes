@@ -165,7 +165,11 @@ function applyConfig(config) {
       img.src = photo.src; img.alt = typeof photo.alt === 'string' ? photo.alt : 'Birthday memory';
       img.loading = 'lazy'; img.decoding = 'async';
       img.addEventListener('error', () => { figure.remove(); if (!$('gallery').children.length) $('gallerySection').hidden = true; }, {once:true});
-      figure.append(img);
+      const photoButton = document.createElement('button');
+      photoButton.type = 'button'; photoButton.setAttribute('aria-label', 'View photo: ' + img.alt);
+      photoButton.append(img);
+      photoButton.addEventListener('click', () => openAlbum(figure));
+      figure.append(photoButton);
       if (typeof photo.caption === 'string' && photo.caption) {
         const caption = document.createElement('figcaption'); caption.textContent = photo.caption; figure.append(caption);
       }
@@ -180,3 +184,46 @@ fetch('config/birthday.json', {cache:'no-cache'}).then(response => {
 }).then(config => { if (config && typeof config === 'object') applyConfig(config); }).catch(() => {
   // The original greeting and interactive features work without configuration.
 });
+
+// View portraits without cropping; keyboard and optional slideshow controls.
+const album = $('albumViewer');
+let albumIndex = 0, albumTimer = null, albumOpener = null;
+function albumPhotos() { return Array.from($('gallery').querySelectorAll('figure')); }
+function showAlbumPhoto() {
+  const photos = albumPhotos();
+  if (!photos.length) { if (album.open) album.close(); return; }
+  albumIndex = (albumIndex + photos.length) % photos.length;
+  const figure = photos[albumIndex], image = figure.querySelector('img');
+  $('albumImage').src = image.src; $('albumImage').alt = image.alt;
+  $('albumCaption').textContent = figure.querySelector('figcaption')?.textContent || '';
+  $('albumPosition').textContent = (albumIndex + 1) + ' / ' + photos.length;
+  for (const id of ['albumPrev', 'albumNext', 'albumPlay']) $(id).disabled = photos.length < 2;
+}
+function openAlbum(figure) {
+  albumIndex = albumPhotos().indexOf(figure);
+  albumOpener = figure.querySelector('button');
+  showAlbumPhoto(); album.showModal(); $('albumClose').focus();
+}
+function shiftAlbum(direction) { albumIndex += direction; showAlbumPhoto(); }
+function stopAlbum() {
+  if (albumTimer !== null) clearInterval(albumTimer);
+  albumTimer = null;
+  $('albumPlay').textContent = 'Play slideshow';
+  $('albumPlay').setAttribute('aria-pressed', 'false');
+}
+$('albumClose').addEventListener('click', () => album.close());
+$('albumPrev').addEventListener('click', () => shiftAlbum(-1));
+$('albumNext').addEventListener('click', () => shiftAlbum(1));
+$('albumPlay').addEventListener('click', () => {
+  if (albumTimer !== null) { stopAlbum(); return; }
+  albumTimer = setInterval(() => shiftAlbum(1), 4000);
+  $('albumPlay').textContent = 'Pause slideshow';
+  $('albumPlay').setAttribute('aria-pressed', 'true');
+});
+album.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault(); shiftAlbum(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+album.addEventListener('close', () => { stopAlbum(); albumOpener?.focus(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAlbum(); });

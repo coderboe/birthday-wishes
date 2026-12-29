@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#100e24">
   <title>Happy Birthday My Love ❤️</title>
   <link rel="icon" href="assets/img/bd.png" type="image/png">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <script src="assets/js/script.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <script src="assets/js/script.js?v=2.1" defer></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"><div class="moon"></div><div class="stars"></div></div>
@@ -77,6 +77,12 @@
       </div>
     </section>
     <section id="gallerySection" class="gallery-section" hidden aria-labelledby="galleryTitle"><div class="section-heading"><p class="eyebrow">Moments to remember</p><h2 id="galleryTitle">Beautiful memories.</h2></div><div class="gallery" id="gallery"></div></section>
+    <dialog class="album-viewer" id="albumViewer" aria-labelledby="albumTitle">
+      <div class="album-toolbar"><h2 id="albumTitle">Beautiful memories</h2><button type="button" class="secondary" id="albumClose" aria-label="Close photo viewer">✕</button></div>
+      <figure class="album-figure"><img id="albumImage" alt=""><figcaption id="albumCaption"></figcaption></figure>
+      <div class="album-controls"><button type="button" class="secondary" id="albumPrev" aria-label="Previous photo">‹ Previous</button><span id="albumPosition" aria-live="polite"></span><button type="button" class="secondary" id="albumNext" aria-label="Next photo">Next ›</button></div>
+      <button type="button" class="secondary album-play" id="albumPlay" aria-pressed="false">Play slideshow</button>
+    </dialog>
     <section class="finale" aria-labelledby="finale-title"><span aria-hidden="true">✧</span><h2 id="finale-title">Here's to you.</h2><p>Happy Birthday, today and always.</p><button type="button" class="primary" id="fireworkButton">Light up the sky ✨</button><p id="fireworkStatus" class="status" role="status"></p></section>
   </main>
   <footer>Made with love <span aria-hidden="true">♥</span></footer>

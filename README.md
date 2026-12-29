@@ -5,7 +5,7 @@ A static, responsive birthday celebration for GitHub Pages.
 - Cinematic night-sky design, interactive cake and gift, original love letter, synchronized Japanese messages, and the existing audio.
 - User-controlled play/pause/replay; no autoplay. Fireworks respect reduced-motion preferences.
 - A countdown can be set on the page (not stored or sent anywhere) or configured in `config/birthday.json`.
-- Optional gallery: disabled by default. No analytics, remote CDN, or external image requests.
+- Photo album: explicitly selected images only, with a full-size viewer and optional slideshow. No analytics, remote CDN, or external image requests.
 
 ## Customize
 
@@ -15,7 +15,7 @@ Edit `config/birthday.json`:
 - `giftMessage`: surprise text.
 - `gallery.enabled`: set true only if you have permission to share the images. Set `gallery.photos` to a list of objects with `src` (e.g. assets/img/example.jpg), `alt`, and optional `caption`. Add the matching local image file.
 
-GitHub Pages and this repository are public. Disabling a gallery does not make existing tracked assets private; never commit sensitive details or photos. Existing media files are preserved unchanged. Ensure that you have permission to publish all audio and photos.
+GitHub Pages and this repository are public. Disabling the album does not make existing tracked assets private; never commit sensitive details or photos. Existing media files are preserved unchanged. Ensure that you have permission to publish all audio and photos.
 
 ## Local development
 

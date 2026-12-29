@@ -3,7 +3,18 @@
   "birthdayDate": null,
   "giftMessage": "May your new year be filled with beautiful moments, laughter, and love. ✨",
   "gallery": {
-    "enabled": false,
-    "photos": []
+    "enabled": true,
+    "photos": [
+      {
+        "src": "assets/img/memory-01.jpg",
+        "alt": "A portrait in traditional dress",
+        "caption": "A beautiful memory"
+      },
+      {
+        "src": "assets/img/memory-02.webp",
+        "alt": "A smiling portrait",
+        "caption": "That beautiful smile"
+      }
+    ]
   }
 }

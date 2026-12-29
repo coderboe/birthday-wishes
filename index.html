@@ -1,45 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <link rel="icon" href="assets/img/bd.png" type="assets/images/bd.png" sizes="16x16" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta name="description" content="Happy Birthday" />
-    <title>Happy Birthday My Love ❤️</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A special birthday celebration, made with love.">
+  <meta name="theme-color" content="#100e24">
+  <title>Happy Birthday My Love ❤️</title>
+  <link rel="icon" href="assets/img/bd.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <script src="assets/js/script.js?v=2" defer></script>
 </head>
-
 <body>
-
-    <div class="overlay">
-        <h1 class="title">🎉 Happy Birthday 🎂</h1>
-        <h2 class="name">❤️ My Love ❤️</h2>
-
-        <p id="lyrics"></p>
-
-        <div class="controls">
-            <button id="mainBtn" onclick="handleMainButton()">▶️ Play</button>
+  <div class="sky" aria-hidden="true"><div class="moon"></div><div class="stars"></div></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a href="#home" class="brand"><span aria-hidden="true">✦</span> Birthday Wishes</a>
+    <button class="music" id="musicButton" type="button" aria-pressed="false">♫ <span id="musicLabel">Play music</span></button>
+    <audio id="birthdaySong" src="assets/music/birthday.mp3" preload="none"></audio>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="greeting">
+      <div class="hero-copy">
+        <p class="eyebrow">A little magic, just for you</p>
+        <h1 id="greeting">Happy <em>Birthday.</em></h1>
+        <p id="recipient" class="recipient">My Love ❤️</p>
+        <p class="intro">Tonight, every star is a wish for your happiness.</p>
+        <a class="primary" href="#celebrate">Begin your surprise <span aria-hidden="true">↗</span></a>
+        <p class="song-line" id="lyrics" lang="ja" aria-live="off"></p>
+        <p id="musicStatus" class="status" role="status"></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <div class="envelope"><span class="seal">♥</span></div>
+        <div class="art-caption">Made with love</div>
+      </div>
+    </section>
+    <section class="celebrate" id="celebrate" aria-labelledby="celebrate-title">
+      <div class="section-heading"><p class="eyebrow">Your special moment</p><h2 id="celebrate-title">Make a wish.</h2><p>Every little moment deserves a celebration.</p></div>
+      <div class="moments">
+        <article class="panel cake-panel">
+          <div class="cake-scene" id="cake" aria-hidden="true">
+            <div class="candles"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+            <div class="cake-top"></div><div class="cake-middle"></div><div class="cake-bottom"></div><div class="plate"></div>
+          </div>
+          <h3>Birthday wishes</h3><p>Close your eyes, make a wish, and blow out the candles.</p>
+          <button type="button" class="secondary" id="candleButton">Blow out candles</button>
+          <p class="status" id="candleStatus" role="status"></p>
+        </article>
+        <article class="panel gift-panel">
+          <div class="gift" id="gift" aria-hidden="true"><div class="bow"><i></i><i></i></div><div class="gift-lid"></div><div class="gift-box"></div><span class="gift-star">✦</span></div>
+          <h3>A surprise for you</h3><p>Some gifts are not things, but little moments of love.</p>
+          <button type="button" class="secondary" id="giftButton" aria-expanded="false" aria-controls="giftMessage">Unwrap your gift</button>
+          <p id="giftMessage" class="gift-message" hidden>May your new year be filled with beautiful moments, laughter, and love. ✨</p>
+        </article>
+      </div>
+    </section>
+    <section class="letter-section" aria-labelledby="letter-title">
+      <div class="letter-card">
+        <span class="letter-icon" aria-hidden="true">✉</span>
+        <p class="eyebrow">From the heart</p><h2 id="letter-title">A letter for you.</h2>
+        <button type="button" id="letterButton" class="primary" aria-expanded="false" aria-controls="letter">Open your letter</button>
+        <div id="letter" class="letter" hidden>
+          <p>My Love ❤️</p>
+          <p>On your special day, I just want you to know how grateful I am for you. Your smile makes my world brighter, your heart makes life warmer.</p>
+          <p>May this year bring you happiness, health, and endless love.</p>
+          <p>Happy Birthday 🎂💖</p>
         </div>
-
-        <audio id="birthdaySong" src="assets/music/birthday.mp3"></audio>
-    </div>
-
-    <div id="letter" class="letter hidden">
-        <p>
-            My Love ❤️<br><br>
-            On your special day, I just want you to know how grateful I am for you.
-            Your smile makes my world brighter, your heart makes life warmer.
-            <br><br>
-            May this year bring you happiness, health, and endless love.
-            <br><br>
-            Happy Birthday 🎂💖
-        </p>
-    </div>
-
-    <script src="assets/js/script.js"></script>
+      </div>
+    </section>
+    <section class="countdown-section panel" aria-labelledby="countdown-title">
+      <div><p class="eyebrow">Something to look forward to</p><h2 id="countdown-title">Birthday countdown</h2><p id="countdownHint">Choose a birthday date to start the countdown.</p></div>
+      <div id="dateControls"><label for="birthdayDate">Birthday date</label><input id="birthdayDate" type="date"></div>
+      <div id="countdown" class="countdown" hidden aria-label="Time until birthday">
+        <div><strong id="days">00</strong><span>Days</span></div><div><strong id="hours">00</strong><span>Hours</span></div><div><strong id="minutes">00</strong><span>Minutes</span></div><div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+    <section id="gallerySection" class="gallery-section" hidden aria-labelledby="galleryTitle"><div class="section-heading"><p class="eyebrow">Moments to remember</p><h2 id="galleryTitle">Beautiful memories.</h2></div><div class="gallery" id="gallery"></div></section>
+    <section class="finale" aria-labelledby="finale-title"><span aria-hidden="true">✧</span><h2 id="finale-title">Here's to you.</h2><p>Happy Birthday, today and always.</p><button type="button" class="primary" id="fireworkButton">Light up the sky ✨</button><p id="fireworkStatus" class="status" role="status"></p></section>
+  </main>
+  <footer>Made with love <span aria-hidden="true">♥</span></footer>
+  <noscript><p class="noscript">Happy Birthday! Enable JavaScript to enjoy the interactive surprises.</p></noscript>
 </body>
-
 </html>
